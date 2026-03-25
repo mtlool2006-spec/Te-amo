@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ti 🌻</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #fff9e6; /* Amarillo pastel */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        /* Contenedor del mensaje */
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            z-index: 10;
+            max-width: 400px;
+            border: 2px solid #ffd700;
+        }
+
+        h1 {
+            color: #d4a017;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #555;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+
+        .flower-icon {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        /* Animación de flores cayendo */
+        .flower {
+            position: absolute;
+            top: -50px;
+            font-size: 25px;
+            user-select: none;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="flower-icon">🌻</div>
+        <h1>Para mi persona favorita</h1>
+        <p>
+            Al igual que las flores amarillas buscan el sol, <br>
+            mi corazón siempre busca tu sonrisa. <br>
+            <strong>¡Te quiero mucho!</strong>
+        </p>
+    </div>
+
+    <script>
+        function createFlower() {
+            const flowers = ['🌻', '🌼', '✨', '💛'];
+            const flower = document.createElement('div');
+            flower.classList.add('flower');
+            flower.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+            
+            flower.style.left = Math.random() * 100 + 'vw';
+            flower.style.animationDuration = Math.random() * 3 + 2 + 's'; // Entre 2 y 5 seg
+            flower.style.opacity = Math.random();
+            flower.style.fontSize = Math.random() * 20 + 20 + 'px';
+
+            document.body.appendChild(flower);
+
+            setTimeout(() => {
+                flower.remove();
+            }, 5000);
+        }
+
+        // Crear una flor cada 300ms
+        setInterval(createFlower, 300);
+    </script>
+</body>
+</html>
